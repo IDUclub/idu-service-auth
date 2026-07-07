@@ -1,0 +1,85 @@
+[project]
+name = "idu-service-auth"
+version = "0.1.0"
+description = "Async Keycloak client_credentials token client for service-to-service authentication."
+readme = "README.md"
+authors = [
+    {name = "IDU lab",email = "idu@itmo.ru"}
+]
+requires-python = ">=3.11"
+keywords = [
+    "asyncio",
+    "keycloak",
+    "machine-to-machine",
+    "oauth2",
+    "service-auth",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Typing :: Typed",
+]
+dependencies = [
+    "aiohttp>=3.14,<4.0",
+    "setuptools (>=83.0.0,<84.0.0)",
+]
+
+[dependency-groups]
+dev = [
+    "black>=25.0,<26.0",
+    "isort>=5.13,<7.0",
+    "pytest>=8.0,<9.0",
+    "pytest-asyncio>=1.0,<2.0",
+    "ruff>=0.12,<1.0",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+    \.git
+  | \.idea
+  | \.venv
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100
+known_first_party = ["idu_service_auth"]
+skip = [".git", ".idea", ".venv"]
+
+[tool.pytest.ini_options]
+addopts = "-p no:cacheprovider -ra"
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["idu_service_auth", "tests", "examples"]
+exclude = [
+    ".git",
+    ".idea",
+    ".venv",
+]
+
+[tool.ruff.lint]
+select = [
+    "B",
+    "E",
+    "F",
+    "I",
+    "RUF",
+    "UP",
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
